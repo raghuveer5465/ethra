@@ -41,7 +41,7 @@ const subsContainer = document.getElementById('dynamic-subs-container');
 gridCards.style.paddingBottom = "80px";
 
 
-let searchHistory = JSON.parse(localStorage.getItem('mytube_history')) || [];
+let searchHistory = JSON.parse(localStorage.getItem('mytube_recent_searches')) || [];
 
 const toast = document.getElementById('toast-notification');
 if (!localStorage.getItem('mytube_onboarded')) {
@@ -2037,7 +2037,7 @@ function executeMobileSearch(term) {
         if (searchHistory.length > 10) searchHistory.pop();
 
         try {
-            localStorage.setItem('mytube_history', JSON.stringify(searchHistory));
+            localStorage.setItem('mytube_recent_searches', JSON.stringify(searchHistory));
         } catch (e) { console.warn('searchHistory save error:', e); }
     }
 

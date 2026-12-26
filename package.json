@@ -13,6 +13,7 @@
   "scripts": {
    "start": "npm run build:sabr && electron .",
    "build:sabr": "esbuild vendor/sabr-source.js --bundle --format=iife --global-name=SABR --platform=browser --minify --outfile=vendor/sabr-bundle.js",
+   "build:botguard": "esbuild electron/botguard/source.js --bundle --format=iife --global-name=BG --platform=browser --minify --outfile=electron/botguard/bundle.js",
    "pack": "npm run build:botguard && npm run build:sabr && electron-builder --dir",
    "dist": "npm run build:botguard && npm run build:sabr && electron-builder"
   },

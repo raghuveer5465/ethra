@@ -1,6 +1,6 @@
 const  { contextBridge, ipcRenderer } = require('electron');
 contextBridge.exposeInMainWorld('api', {
-    search: (q)=> ipcRenderer.invoke('search', q),
+    
     searchMore: (count) => ipcRenderer.invoke('search-more', count),
     feed: () => ipcRenderer.invoke('feed'),
     feedMore: (count) => ipcRenderer.invoke('feed-more', count),
