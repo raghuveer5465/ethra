@@ -1,0 +1,77 @@
+{
+  "name": "ethra",
+  "version": "0.1.0",
+  "description": "An ad-free desktop YouTube viewer built with Electron",
+  "author": "Raghuveer Kumar",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/raghuveer5465/ethra.git"
+  },
+  "license": "UNLICENSED",
+  "main": "electron/main.js",
+  "type": "module",
+  "scripts": {
+   "start": "npm run build:sabr && electron .",
+   "build:sabr": "esbuild vendor/sabr-source.js --bundle --format=iife --global-name=SABR --platform=browser --minify --outfile=vendor/sabr-bundle.js",
+   "pack": "npm run build:botguard && npm run build:sabr && electron-builder --dir",
+   "dist": "npm run build:botguard && npm run build:sabr && electron-builder"
+  },
+  "build": {
+    "appId": "com.raghuveer.ethra",
+    "productName": "Ethra",
+    "icon": "build/icon.ico",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "index.html",
+      "script.js",
+      "player-ui.js",
+      "watch-ui.js",
+      "style.css",
+      "player.css",
+      "preload.cjs",
+      "manifest.json",
+      "service-worker.js",
+      "assets/**",
+      "features/**",
+      "electron/**",
+      "!electron/botguard/source.js",
+      "vendor/**"
+    ],
+    "extraResources": [
+      {
+        "from": "build/icon.ico",
+        "to": "build/icon.ico"
+      },
+      {
+        "from": "build/icon.png",
+        "to": "build/icon.png"
+      }
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  },
+  "dependencies": {
+    "bgutils-js": "4.0.3",
+    "googlevideo": "^5.1.0",
+    "shaka-player": "5.3.0",
+    "youtubei.js": "18.3.0"
+  },
+  "devDependencies": {
+    "electron": "^45.1.0",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.28.2"
+  },
+  "allowScripts": {
+    "googlevideo@5.1.0": true,
+    "youtubei.js@18.3.0": true
+  }
+}
