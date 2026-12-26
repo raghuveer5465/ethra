@@ -1,0 +1,23 @@
+@font-face {
+    font-family: 'Roboto';
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url(./roboto-latin-wght-normal.woff2) format('woff2');
+}
+
+@font-face {
+    font-family: 'Roboto';
+    font-style: italic;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url(./roboto-latin-wght-italic.woff2) format('woff2');
+}
+
+@font-face {
+    font-family: 'Bitcount Grid Double';
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url(./bitcount-grid-double-latin-wght-normal.woff2) format('woff2');
+}
