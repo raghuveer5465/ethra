@@ -1,0 +1,323 @@
+body.mini-mode #video-player-modal {
+  display: flex !important;
+  position: fixed !important;
+  inset: 0 !important;
+  top: 0 !important;
+  left: 0 !important;
+  background: transparent !important;
+  pointer-events: none !important;
+  z-index: 1500 !important;
+}
+
+body.mini-mode #watch-scroll {
+  overflow: visible !important;
+  pointer-events: none !important;
+}
+
+body.mini-mode #watch-layout {
+  display: block !important;
+  padding: 0 !important;
+  pointer-events: none !important;
+}
+
+body.mini-mode #watch-info,
+body.mini-mode #watch-comments,
+body.mini-mode #watch-related {
+  display: none !important;
+}
+
+#watch-player-slot {
+  width: 100%;
+}
+
+#iframe-container.mini-player {
+  position: fixed !important;
+  width: 360px !important;
+  max-width: calc(100vw - 24px) !important;
+  height: auto !important;
+  max-height: none !important;
+  aspect-ratio: 16 / 9 !important;
+  margin: 0 !important;
+  border-radius: 12px !important;
+  background: #000 !important;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.78), 0 0 0 1px rgba(255, 255, 255, 0.16);
+  pointer-events: auto !important;
+  z-index: 1500 !important;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+  outline: none;
+}
+
+#iframe-container.mini-player.floating-player {
+  z-index: 5200 !important;
+}
+
+#iframe-container.mini-player.mini-dragging {
+  cursor: grabbing;
+}
+
+#iframe-container.mini-player.mini-snapping {
+  transition: left 0.2s cubic-bezier(0.22, 1, 0.36, 1), top 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #iframe-container.mini-player.mini-snapping {
+    transition: none !important;
+  }
+}
+
+#iframe-container.mini-player:focus-visible {
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.78), 0 0 0 2px var(--accent-color, #3ea6ff);
+}
+
+#iframe-container.mini-player .pui,
+#iframe-container.mini-player #pui-menu,
+#iframe-container.mini-player #pui-reload-pop,
+#iframe-container.mini-player .resume-toast,
+#iframe-container.mini-player #pt-sb-toast,
+#iframe-container.mini-player .player-error {
+  display: none !important;
+}
+
+.mini-ui {
+  display: none;
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+}
+
+#iframe-container.mini-player .mini-ui {
+  display: block;
+}
+
+.mini-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px 18px;
+  background: linear-gradient(rgba(0, 0, 0, 0.82), transparent);
+  opacity: 0;
+  transition: opacity 0.16s ease;
+  pointer-events: none;
+}
+
+.mini-title-btn {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: none;
+  color: #fff;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  padding: 2px 4px;
+  text-shadow: 0 1px 2px #000;
+}
+
+.mini-top-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.mini-btn {
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.14s ease;
+}
+
+.mini-btn:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.mini-btn svg {
+  width: 17px;
+  height: 17px;
+  fill: currentColor;
+}
+
+.mini-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.16s ease;
+}
+
+.mini-play-btn {
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.68);
+  color: #fff;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.mini-play-btn:hover {
+  background: rgba(0, 0, 0, 0.88);
+}
+
+.mini-play-btn svg {
+  width: 24px;
+  height: 24px;
+  fill: currentColor;
+}
+
+#iframe-container.mini-player:hover .mini-top,
+#iframe-container.mini-player:focus-within .mini-top,
+#iframe-container.mini-player:hover .mini-center,
+#iframe-container.mini-player:focus-within .mini-center {
+  opacity: 1;
+}
+
+#iframe-container.mini-player:hover .mini-top,
+#iframe-container.mini-player:focus-within .mini-top,
+#iframe-container.mini-player:hover .mini-play-btn,
+#iframe-container.mini-player:focus-within .mini-play-btn {
+  pointer-events: auto;
+}
+
+@media (hover: none), (pointer: coarse) {
+  #iframe-container.mini-player .mini-top,
+  #iframe-container.mini-player .mini-center {
+    opacity: 1;
+  }
+  #iframe-container.mini-player .mini-top,
+  #iframe-container.mini-player .mini-play-btn {
+    pointer-events: auto;
+  }
+}
+
+.mini-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 12px;
+  display: flex;
+  align-items: flex-end;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.mini-progress-track {
+  width: 100%;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.28);
+  transition: height 0.12s ease;
+}
+
+.mini-progress:hover .mini-progress-track {
+  height: 5px;
+}
+
+.mini-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: #ff0000;
+}
+
+.mini-state {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  background: rgba(0, 0, 0, 0.84);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px;
+  text-align: center;
+  pointer-events: auto;
+}
+
+.mini-state-msg {
+  margin: 0;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.35;
+  max-width: 92%;
+}
+
+.mini-state-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.mini-state-btn {
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid #444;
+  background: #272727;
+  color: #fff;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mini-state-btn:hover {
+  background: #3a3a3a;
+}
+
+.mini-state-btn.primary {
+  border-color: var(--accent-color, #3ea6ff);
+  background: var(--accent-color, #3ea6ff);
+  color: var(--accent-text, #0f0f0f);
+  font-weight: 700;
+}
+
+#pui-minimize[hidden] {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  #iframe-container.mini-player {
+    width: 240px !important;
+    border-radius: 10px !important;
+  }
+  .mini-play-btn {
+    width: 38px;
+    height: 38px;
+  }
+  .mini-btn {
+    width: 26px;
+    height: 26px;
+  }
+}
