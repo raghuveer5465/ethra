@@ -31,6 +31,17 @@ I'm a BCA student learning to be a developer. I built Ethra because I wanted a c
 2. Double-click the installer to run it.
 3. If Windows shows a **"Windows protected your PC"** popup, click **More info** and then **Run anyway**.
 
+---
+
+### Updates
+Ethra is actively maintained and will continue receiving updates, new features, and fixes.
+
+- **Get notified:** Click **Watch → Custom → Releases** at the top of this page to get notified whenever a new version is uploaded.
+- **How to update:** Download and run the newest `.exe` installer from [**Releases**](https://github.com/raghuveer5465/ethra/releases/latest). Your watch history, subscriptions, playlists, and settings stay intact across updates.
+
+---
+
+
 > [!NOTE]
 > **Why does Windows show a warning?**
 > Ethra is an open-source student project and is not signed with a paid Microsoft code-signing certificate, so Windows SmartScreen flags it by default. After clicking **More info → Run anyway**, the app installs and runs normally. You can also inspect the full source code here or build it yourself using the steps below.
